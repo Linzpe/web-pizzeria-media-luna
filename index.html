@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Luna · Pizzería Italiana · Granada</title>
+    <meta name="description" content="Pizzería italiana en Granada. Pizzas al horno de piedra, pasta artesanal y cocina italiana auténtica. C/ Martínez de la Rosa 23. Reservas: 622 330 858.">
+    <meta property="og:title" content="Media Luna · Pizzería Italiana · Granada">
+    <meta property="og:description" content="Auténtica cocina italiana en el corazón de Granada. Pizzas, pastas y mucho más.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --verde:    #182418;
+            --verde2:   #1F2F1F;
+            --oro:      #C8A96A;
+            --oro2:     #DFC08A;
+            --crema:    #F5EFE0;
+            --crema2:   #EDE5D0;
+            --rojo:     #8B2020;
+            --muted:    rgba(245,239,224,.5);
+            --line:     rgba(200,169,106,.2);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--verde); color: var(--crema); font-family: 'Jost', sans-serif; font-weight: 300; }
+        h1,h2,h3 { font-family: 'Cormorant Garamond', serif; }
+
+        /* ── NAV ── */
+        #nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+            padding: 1.25rem 2.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: background .4s, backdrop-filter .4s, border-color .4s;
+            border-bottom: 1px solid transparent;
+        }
+        #nav.scrolled {
+            background: rgba(24,36,24,.95);
+            backdrop-filter: blur(14px);
+            border-color: var(--line);
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: .75rem;
+            text-decoration: none; color: var(--crema);
+        }
+        .nav-logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem; font-weight: 500; letter-spacing: .06em;
+        }
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a {
+            font-size: .72rem; font-weight: 400; letter-spacing: .18em;
+            text-transform: uppercase; color: var(--muted);
+            text-decoration: none; transition: color .25s;
+        }
+        .nav-links a:hover { color: var(--oro); }
+
+        .ham { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .ham span { display: block; width: 24px; height: 1.5px; background: var(--crema); transition: all .3s; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .ham { display: flex; }
+        }
+
+        .mob-nav {
+            display: none; position: fixed; inset: 0; z-index: 40;
+            background: var(--verde); flex-direction: column;
+            align-items: center; justify-content: center; gap: 2.5rem;
+        }
+        .mob-nav.open { display: flex; }
+        .mob-nav a {
+            font-family: 'Cormorant Garamond', serif; font-size: 2.5rem;
+            font-style: italic; color: var(--crema); text-decoration: none; transition: color .2s;
+        }
+        .mob-nav a:hover { color: var(--oro); }
+        .mob-close {
+            position: absolute; top: 1.5rem; right: 2rem;
+            background: none; border: none; color: var(--crema); font-size: 2rem; cursor: pointer;
+        }
+
+        /* ── HERO ── */
+        #hero {
+            position: relative; height: 100vh; min-height: 640px;
+            display: flex; align-items: flex-end; overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: url('Foto2.png') center center / cover no-repeat;
+            transform: scale(1.06);
+            transition: transform 10s ease;
+            filter: brightness(.75) saturate(1.1);
+        }
+        #hero.loaded .hero-bg { transform: scale(1); }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(24,36,24,.95) 0%, rgba(24,36,24,.3) 55%, rgba(24,36,24,.1) 100%);
+        }
+        .hero-content {
+            position: relative; z-index: 2;
+            padding: 0 2.5rem 5rem; max-width: 900px;
+        }
+        .hero-kicker {
+            font-size: .65rem; font-weight: 400; letter-spacing: .4em;
+            text-transform: uppercase; color: var(--oro);
+            display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;
+        }
+        .hero-kicker::after { content: ''; display: block; width: 48px; height: 1px; background: var(--oro); opacity: .6; }
+        h1 {
+            font-size: clamp(3.5rem, 9vw, 7.5rem);
+            font-weight: 300; font-style: italic; line-height: .95;
+            letter-spacing: -.01em; color: #fff;
+        }
+        h1 strong { font-style: normal; font-weight: 500; color: var(--crema); display: block; }
+        .hero-desc {
+            margin-top: 1.5rem; font-size: 1rem; font-weight: 300;
+            color: rgba(245,239,224,.7); max-width: 480px; line-height: 1.7;
+        }
+        .hero-ctas { margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-gold {
+            display: inline-flex; align-items: center; gap: .7rem;
+            background: var(--oro); color: var(--verde);
+            font-size: .72rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
+            text-decoration: none; padding: 1rem 2.25rem;
+            transition: background .25s, transform .2s;
+        }
+        .btn-gold:hover { background: var(--oro2); transform: translateY(-2px); }
+        .btn-outline {
+            display: inline-flex; align-items: center; gap: .7rem;
+            border: 1px solid rgba(200,169,106,.4); color: var(--crema);
+            font-size: .72rem; font-weight: 400; letter-spacing: .16em; text-transform: uppercase;
+            text-decoration: none; padding: 1rem 2rem;
+            transition: border-color .25s, color .25s;
+        }
+        .btn-outline:hover { border-color: var(--oro); color: var(--oro); }
+
+        /* ── DIVIDER LUNA ── */
+        .luna-divider {
+            display: flex; align-items: center; justify-content: center;
+            gap: 1.5rem; padding: 3rem 0;
+        }
+        .luna-divider::before, .luna-divider::after {
+            content: ''; flex: 1; height: 1px; background: var(--line);
+        }
+
+        /* ── SECTION BASE ── */
+        .sec { padding: 6rem 2.5rem; }
+        .container { max-width: 1180px; margin: 0 auto; }
+        .sec-kicker {
+            font-size: .62rem; font-weight: 400; letter-spacing: .38em;
+            text-transform: uppercase; color: var(--oro);
+            display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+        }
+        .sec-kicker::after { content: ''; flex: 0 0 36px; height: 1px; background: var(--oro); opacity: .5; }
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            font-weight: 400; font-style: italic; line-height: 1;
+            color: var(--crema);
+        }
+
+        /* ── HISTORIA ── */
+        #historia { background: var(--verde2); }
+        .historia-inner {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 6rem; align-items: center;
+        }
+        @media (max-width: 768px) { .historia-inner { grid-template-columns: 1fr; gap: 3rem; } }
+        .hist-img {
+            position: relative; aspect-ratio: 3/4; overflow: hidden;
+        }
+        .hist-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.9) saturate(1.05); }
+        .hist-img-border {
+            position: absolute; inset: 1rem; border: 1px solid var(--line); pointer-events: none;
+        }
+        .hist-text p {
+            font-size: 1.05rem; line-height: 1.85; color: rgba(245,239,224,.75);
+            margin-bottom: 1.25rem;
+        }
+        .hist-text .quote {
+            font-family: 'Cormorant Garamond', serif; font-style: italic;
+            font-size: 1.5rem; color: var(--oro); line-height: 1.5;
+            border-left: 2px solid var(--oro); padding-left: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        /* ── GALERÍA ── */
+        #galeria { background: var(--verde); }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto auto;
+            gap: 6px; margin-top: 3.5rem;
+        }
+        @media (max-width: 640px) { .gallery-grid { grid-template-columns: 1fr 1fr; } }
+        .gallery-item { overflow: hidden; position: relative; }
+        .gallery-item.tall { grid-row: span 2; }
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform .6s ease, filter .6s ease;
+            filter: brightness(.88) saturate(1.1);
+            min-height: 240px;
+        }
+        .gallery-item:hover img { transform: scale(1.05); filter: brightness(.95) saturate(1.2); }
+        .gallery-item-label {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 1.25rem 1rem .75rem;
+            background: linear-gradient(transparent, rgba(24,36,24,.85));
+            font-family: 'Cormorant Garamond', serif; font-style: italic;
+            font-size: 1.1rem; color: var(--crema); opacity: 0;
+            transition: opacity .35s;
+        }
+        .gallery-item:hover .gallery-item-label { opacity: 1; }
+
+        /* ── SPECIALITÀ ── */
+        #carta { background: var(--verde2); }
+        .carta-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1px; background: var(--line); margin-top: 3.5rem;
+        }
+        .carta-cat { background: var(--verde2); padding: 2.5rem 2rem; }
+        .carta-cat-icon {
+            font-size: 2rem; margin-bottom: 1rem; display: block;
+        }
+        .carta-cat h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem; font-style: italic; color: var(--oro);
+            margin-bottom: 1rem;
+        }
+        .carta-cat p { font-size: .9rem; line-height: 1.75; color: var(--muted); }
+        .carta-items { margin-top: 1.25rem; display: flex; flex-direction: column; gap: .5rem; }
+        .carta-item {
+            display: flex; justify-content: space-between; align-items: baseline;
+            font-size: .88rem; color: rgba(245,239,224,.65);
+            padding-bottom: .5rem; border-bottom: 1px solid rgba(200,169,106,.08);
+        }
+        .carta-item:last-child { border-bottom: none; }
+        .carta-item .name { font-style: italic; }
+
+        /* ── HORARIO ── */
+        #horario { background: var(--verde); }
+        .horario-inner {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 6rem; align-items: start;
+        }
+        @media (max-width: 768px) { .horario-inner { grid-template-columns: 1fr; gap: 3rem; } }
+        .sch-table { margin-top: 2.5rem; border-top: 1px solid var(--line); }
+        .sch-row {
+            display: grid; grid-template-columns: 1fr 1fr;
+            padding: .9rem 0; border-bottom: 1px solid var(--line);
+            align-items: start; gap: 1rem;
+        }
+        .sch-day {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+            font-style: italic; color: var(--crema);
+        }
+        .sch-time { font-size: .82rem; color: var(--oro); line-height: 1.7; }
+        .sch-time.closed { color: var(--muted); font-style: italic; }
+
+        /* ── CONTACTO ── */
+        #contacto { background: var(--verde2); }
+        .contact-inner {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 5rem; align-items: start;
+        }
+        @media (max-width: 768px) { .contact-inner { grid-template-columns: 1fr; gap: 3rem; } }
+        .contact-block { margin-bottom: 2.5rem; }
+        .contact-block:last-child { margin-bottom: 0; }
+        .contact-label {
+            font-size: .6rem; letter-spacing: .36em; text-transform: uppercase;
+            color: var(--oro); opacity: .8; margin-bottom: .4rem;
+        }
+        .contact-val {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.9rem;
+            color: var(--crema); text-decoration: none; transition: color .2s;
+            display: block; line-height: 1.2;
+        }
+        a.contact-val:hover { color: var(--oro); }
+        .contact-sub { font-size: .78rem; color: var(--muted); margin-top: .25rem; }
+        .map-frame {
+            width: 100%; aspect-ratio: 4/3; overflow: hidden;
+            border: 1px solid var(--line);
+            filter: grayscale(40%) brightness(.85) contrast(1.1) sepia(20%);
+        }
+        .map-frame iframe { width: 100%; height: 100%; border: none; display: block; }
+        .contact-cta-row { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 2rem; }
+
+        /* ── FLOATING WHATSAPP ── */
+        .fab {
+            position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 100;
+            width: 56px; height: 56px; border-radius: 50%;
+            background: #25D366; color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 20px rgba(37,211,102,.35);
+            text-decoration: none; transition: transform .25s, box-shadow .25s;
+        }
+        .fab:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37,211,102,.5); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #0E1810; padding: 2rem 2.5rem;
+            display: flex; flex-wrap: wrap; gap: 1rem;
+            align-items: center; justify-content: space-between;
+            border-top: 1px solid var(--line);
+        }
+        .ft-logo {
+            font-family: 'Cormorant Garamond', serif; font-style: italic;
+            font-size: 1.1rem; color: rgba(245,239,224,.3);
+        }
+        .ft-links { display: flex; gap: 2rem; }
+        .ft-links a {
+            font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+            color: rgba(245,239,224,.2); text-decoration: none; transition: color .2s;
+        }
+        .ft-links a:hover { color: var(--oro); }
+        .ft-copy { font-size: .68rem; color: rgba(245,239,224,.15); }
+
+        /* ── REVEAL ── */
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.visible { opacity: 1; transform: none; }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+    <a href="#" class="nav-logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 5C18 13.284 11.284 20 3 20C5.05 23.54 8.73 26 13 26C19.627 26 25 20.627 25 14C25 9.73 22.54 6.05 19 4C18.34 4.32 18 4.65 18 5Z" fill="#C8A96A" opacity=".9"/>
+            <path d="M16 4C16 12.837 8.837 20 0 20" stroke="#C8A96A" stroke-width="1" opacity=".35" fill="none"/>
+        </svg>
+        <span class="nav-logo-text">Media Luna</span>
+    </a>
+    <div class="nav-links">
+        <a href="#historia">Nuestra historia</a>
+        <a href="#galeria">Galería</a>
+        <a href="#carta">La carta</a>
+        <a href="#horario">Horario</a>
+        <a href="#contacto">Contacto</a>
+    </div>
+    <button class="ham" id="ham" aria-label="Menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mob-nav">
+    <button class="mob-close" id="mob-close" aria-label="Cerrar">&times;</button>
+    <a href="#historia" class="ml">Nuestra historia</a>
+    <a href="#galeria" class="ml">Galería</a>
+    <a href="#carta" class="ml">La carta</a>
+    <a href="#horario" class="ml">Horario</a>
+    <a href="#contacto" class="ml">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+    <div class="hero-bg" role="img" aria-label="Pizzas en el horno de piedra de Media Luna"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+        <p class="hero-kicker">Pizzería Italiana · Granada</p>
+        <h1>
+            Auténtica cocina
+            <strong>italiana</strong>
+        </h1>
+        <p class="hero-desc">Masa artesanal, horno de piedra y los mejores ingredientes. Desde el corazón de Granada hasta tu mesa.</p>
+        <div class="hero-ctas">
+            <a href="https://wa.me/34622330858?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20Media%20Luna"
+               target="_blank" rel="noopener" class="btn-gold">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Reservar por WhatsApp
+            </a>
+            <a href="tel:+34958991818" class="btn-outline">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                958 991 818
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- HISTORIA -->
+<section id="historia" class="sec">
+    <div class="container">
+        <div class="historia-inner">
+            <div class="hist-img reveal">
+                <img src="foto1.png" alt="Fachada del Restaurante Media Luna en Granada">
+                <div class="hist-img-border"></div>
+            </div>
+            <div class="hist-text reveal">
+                <p class="sec-kicker">Nuestra historia</p>
+                <h2>Donde la<br>tradición<br>es el secreto</h2>
+                <div class="quote">
+                    "La buona cucina è quella che fa tornare."
+                </div>
+                <p>En Media Luna creemos que la auténtica cocina italiana no tiene atajos. Cada masa se trabaja a mano, cada salsa se cocina a fuego lento y cada pizza sale directamente de nuestro horno de piedra.</p>
+                <p>Ubicados en el corazón de Granada, somos el rincón italiano que hace que cada visita se convierta en un recuerdo. Para comer aquí o para llevarte a casa.</p>
+                <div style="margin-top: 2.5rem;">
+                    <a href="#carta" class="btn-outline" style="display:inline-flex;">Ver la carta</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria" class="sec" style="padding-bottom: 4rem;">
+    <div class="container">
+        <div class="reveal">
+            <p class="sec-kicker">Lo que sale de nuestra cocina</p>
+            <h2>Galería</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item tall reveal">
+                <img src="foto3.png" alt="Spaghetti alla bolognese">
+                <div class="gallery-item-label">Spaghetti Bolognese</div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="foto4.png" alt="Cazuela gratinada con picos">
+                <div class="gallery-item-label">Cazuela gratinada</div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="foto6.png" alt="Rigatoni al pesto">
+                <div class="gallery-item-label">Rigatoni al pesto</div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="foto5.png" alt="Pasta con mariscos">
+                <div class="gallery-item-label">Linguine ai frutti di mare</div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="foto7.png" alt="Ensalada especial de la casa">
+                <div class="gallery-item-label">Ensalada Media Luna</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CARTA -->
+<section id="carta" class="sec">
+    <div class="container">
+        <div class="reveal">
+            <p class="sec-kicker">Nuestros sabores</p>
+            <h2>La carta</h2>
+        </div>
+        <div class="carta-grid">
+            <div class="carta-cat reveal">
+                <span class="carta-cat-icon">🍕</span>
+                <h3>Pizzas</h3>
+                <p>Masa artesanal, horno de piedra. Crujiente por fuera, tierna por dentro.</p>
+                <div class="carta-items">
+                    <div class="carta-item"><span class="name">Margherita</span><span>clásica</span></div>
+                    <div class="carta-item"><span class="name">Quattro Formaggi</span><span>cuatro quesos</span></div>
+                    <div class="carta-item"><span class="name">Diavola</span><span>picante</span></div>
+                    <div class="carta-item"><span class="name">Prosciutto e funghi</span><span>jamón y setas</span></div>
+                    <div class="carta-item"><span class="name">Media Luna especial</span><span>nuestra estrella</span></div>
+                </div>
+            </div>
+            <div class="carta-cat reveal">
+                <span class="carta-cat-icon">🍝</span>
+                <h3>Pastas</h3>
+                <p>Salsas caseras sobre pasta de calidad. El alma de Italia en cada plato.</p>
+                <div class="carta-items">
+                    <div class="carta-item"><span class="name">Spaghetti Bolognese</span><span>ragú lento</span></div>
+                    <div class="carta-item"><span class="name">Rigatoni al Pesto</span><span>albahaca fresca</span></div>
+                    <div class="carta-item"><span class="name">Linguine ai Frutti di Mare</span><span>mar y sabor</span></div>
+                    <div class="carta-item"><span class="name">Penne Arrabbiata</span><span>picante suave</span></div>
+                    <div class="carta-item"><span class="name">Fettuccine Carbonara</span><span>cremosa</span></div>
+                </div>
+            </div>
+            <div class="carta-cat reveal">
+                <span class="carta-cat-icon">🥗</span>
+                <h3>Entrantes</h3>
+                <p>Para abrir el apetito o compartir. También disponibles para llevar.</p>
+                <div class="carta-items">
+                    <div class="carta-item"><span class="name">Cazuela gratinada</span><span>con picos</span></div>
+                    <div class="carta-item"><span class="name">Ensalada Media Luna</span><span>salmón y queso</span></div>
+                    <div class="carta-item"><span class="name">Bruschetta al pomodoro</span><span>tomate fresco</span></div>
+                    <div class="carta-item"><span class="name">Tabla de antipasti</span><span>para compartir</span></div>
+                </div>
+            </div>
+        </div>
+        <p style="margin-top: 2rem; font-size: .8rem; color: var(--muted); text-align: center; font-style: italic;">
+            Carta completa disponible en el restaurante · Pregunta por nuestros especiales del día
+        </p>
+    </div>
+</section>
+
+<!-- HORARIO -->
+<section id="horario" class="sec" style="background: var(--verde2);">
+    <div class="container">
+        <div class="horario-inner">
+            <div class="reveal">
+                <p class="sec-kicker">Cuándo estamos</p>
+                <h2>Horario</h2>
+                <div class="sch-table">
+                    <div class="sch-row">
+                        <span class="sch-day">Lunes</span>
+                        <span class="sch-time">13:00–16:00<br>20:00–0:30</span>
+                    </div>
+                    <div class="sch-row">
+                        <span class="sch-day">Martes</span>
+                        <span class="sch-time">20:00–0:30</span>
+                    </div>
+                    <div class="sch-row">
+                        <span class="sch-day">Miércoles</span>
+                        <span class="sch-time">13:00–16:00<br>20:00–24:00</span>
+                    </div>
+                    <div class="sch-row">
+                        <span class="sch-day">Jueves</span>
+                        <span class="sch-time">13:00–16:00<br>20:00–24:00</span>
+                    </div>
+                    <div class="sch-row">
+                        <span class="sch-day">Viernes</span>
+                        <span class="sch-time">13:00–16:00<br>20:00–24:00</span>
+                    </div>
+                    <div class="sch-row">
+                        <span class="sch-day">Sábado</span>
+                        <span class="sch-time">13:00–16:00<br>20:00–24:00</span>
+                    </div>
+                    <div class="sch-row">
+                        <span class="sch-day">Domingo</span>
+                        <span class="sch-time">13:00–16:00<br>20:00–24:00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal" style="padding-top: 3rem;">
+                <div style="border: 1px solid var(--line); padding: 2.5rem; background: rgba(200,169,106,.04);">
+                    <h3 style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.8rem; color:var(--oro); margin-bottom:1.25rem;">
+                        También a domicilio
+                    </h3>
+                    <p style="font-size:.92rem; color:var(--muted); line-height:1.75; margin-bottom:1.5rem;">
+                        ¿Prefieres disfrutar de nuestra cocina en casa? Escríbenos por WhatsApp y te lo llevamos.
+                    </p>
+                    <a href="https://wa.me/34622330858?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20a%20domicilio"
+                       target="_blank" rel="noopener" class="btn-gold" style="display:inline-flex;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Pedir a domicilio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="sec">
+    <div class="container">
+        <div class="reveal">
+            <p class="sec-kicker">Encuéntranos</p>
+            <h2>Contacto</h2>
+        </div>
+        <div class="contact-inner" style="margin-top:3.5rem;">
+            <div class="reveal">
+                <div class="contact-block">
+                    <p class="contact-label">Reservas · WhatsApp</p>
+                    <a href="https://wa.me/34622330858?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20Media%20Luna"
+                       target="_blank" rel="noopener" class="contact-val">622 330 858</a>
+                    <p class="contact-sub">Escríbenos y confirmamos tu mesa</p>
+                </div>
+                <div class="contact-block">
+                    <p class="contact-label">Llamadas · Información</p>
+                    <a href="tel:+34958991818" class="contact-val">958 991 818</a>
+                    <p class="contact-sub">Teléfono fijo del restaurante</p>
+                </div>
+                <div class="contact-block">
+                    <p class="contact-label">Dirección</p>
+                    <span class="contact-val" style="cursor:default; font-size:1.4rem;">C/ Martínez de la Rosa, 23</span>
+                    <p class="contact-sub">Ronda, 18002 Granada</p>
+                </div>
+                <div class="contact-cta-row">
+                    <a href="https://wa.me/34622330858?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20Media%20Luna"
+                       target="_blank" rel="noopener" class="btn-gold">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Reservar mesa
+                    </a>
+                    <a href="tel:+34958991818" class="btn-outline">Llamar</a>
+                </div>
+            </div>
+            <div class="map-frame reveal">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d800!2d-3.6059!3d37.1743!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd71fce2b7f4f000%3A0xabc!2sCalle%20Mart%C3%ADnez%20de%20la%20Rosa%2C%2023%2C%2018002%20Granada!5e0!3m2!1ses!2ses!4v1688000000002!5m2!1ses!2ses"
+                    title="Ubicación de Media Luna en Granada"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <span class="ft-logo">Media Luna · Pizzería Italiana · Granada</span>
+    <div class="ft-links">
+        <a href="#historia">Historia</a>
+        <a href="#carta">Carta</a>
+        <a href="#contacto">Contacto</a>
+    </div>
+    <span class="ft-copy">&copy; 2025</span>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/34622330858?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20Media%20Luna"
+   target="_blank" rel="noopener" class="fab" aria-label="Reservar por WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60), {passive:true});
+
+    // Hero zoom-out on load
+    window.addEventListener('load', () => document.getElementById('hero').classList.add('loaded'));
+
+    // Mobile nav
+    const ham = document.getElementById('ham');
+    const mobNav = document.getElementById('mob-nav');
+    const mobClose = document.getElementById('mob-close');
+    const mls = document.querySelectorAll('.ml');
+    const openNav = () => { mobNav.classList.add('open'); ham.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; };
+    const closeNav = () => { mobNav.classList.remove('open'); ham.setAttribute('aria-expanded','false'); document.body.style.overflow=''; };
+    ham.addEventListener('click', openNav);
+    mobClose.addEventListener('click', closeNav);
+    mls.forEach(l => l.addEventListener('click', closeNav));
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => obs.observe(r));
+</script>
+
+</body>
+</html>
